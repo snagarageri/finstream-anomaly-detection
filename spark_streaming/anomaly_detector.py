@@ -34,7 +34,7 @@ Usage:
 import os
 from datetime import datetime
 
-from delta import configure_spark_with_delta_pip
+
 from pyspark.sql import SparkSession, DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
@@ -95,7 +95,7 @@ def build_spark() -> SparkSession:
         .config("spark.databricks.delta.optimizeWrite.enabled", "true")
         .config("spark.databricks.delta.autoCompact.enabled",   "true")
     )
-    return configure_spark_with_delta_pip(builder).getOrCreate()
+    return builder.getOrCreate()
 
 
 # ─── KAFKA INPUT SCHEMA ───────────────────────────────────────────────────────
